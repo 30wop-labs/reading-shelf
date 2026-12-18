@@ -1,2 +1,27 @@
-# reading-shelf
-Repository for the Reading shelf project.
+# Reading Shelf
+
+A small static site (plain HTML, CSS, JavaScript). No framework, no build step, no runtime packages, no external requests. npm is used only for tests.
+
+## Layout
+`index.html`, `about.html`, `404.html`, `css/`, `js/`, `data/`, `tests/`, `scripts/serve.js` (local server), `docs/`.
+
+## Run locally
+Requires Node 20+.
+
+    npm ci
+    npm start            # http://127.0.0.1:8090
+    PORT=8091 npm start  # another port (check it is free; do not use 8080)
+
+## Tests
+Playwright + axe (WCAG 2.2 AA, serious/critical must be zero), plus CSP, no-external-request, keyboard and 404 checks.
+
+    npm ci
+    npx playwright install chromium   # first time only
+    npm test                          # starts its own server on PORT (default 8090)
+
+If the browser download is unavailable, use installed Chrome: `PW_CHANNEL=chrome npm test`.
+
+Test instructions live here; update this section whenever `tests/` changes. Tests use role/name locators.
+
+## Deploy
+Pushes to `main` deploy to GitHub Pages; PRs into `develop` run the tests. The two workflow files live in `.github/workflows/` and are owned by Mike; reviewed copies to install are in `docs/proposed-workflows/`. Runbooks: `docs/runbooks/` (deploy-staging, smoke-test, rollback).
