@@ -32,4 +32,4 @@ After a staging rehearsal, after a production deploy that the board approved, an
 Base URL, commit SHA or deploy run, each step's result, and screenshots for any failure.
 
 ## Stop and hand back to the Product Owner
-Stop if any step fails, `check-origin.js` exits non-zero, any off-origin request or cross-origin redirect appears, or console CSP error appears, or the page content looks wrong. Do not attempt fixes or rollback without instruction.
+Stop if any step fails, `check-origin.js` exits non-zero, any off-origin request or cross-origin redirect appears, any console CSP error appears, or the page content looks wrong. Do not attempt fixes or rollback without instruction.
