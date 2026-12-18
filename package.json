@@ -1,0 +1,14 @@
+{
+  "name": "reading-shelf",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reading Shelf static site (dev/test tooling only; the site loads no npm packages)",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@playwright/test": "1.55.0"
+  }
+}
