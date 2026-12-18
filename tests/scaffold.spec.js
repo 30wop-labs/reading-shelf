@@ -34,11 +34,13 @@ for (const p of pages) {
       expect(violations.filter((v) => ['serious', 'critical'].includes(v.impact))).toEqual([]);
     });
 
-    test('is keyboard navigable with visible focus', async ({ page }) => {
+    test('is keyboard navigable with visible focus', async ({ page, browserName }) => {
+      // macOS WebKit only tabs to links with Alt+Tab (Safari default); other browsers use Tab.
+      const tab = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
       await page.goto(p.path);
-      await page.keyboard.press('Tab');
+      await page.keyboard.press(tab);
       await expect(page.getByRole('link', { name: 'Skip to main content' })).toBeFocused();
-      await page.keyboard.press('Tab');
+      await page.keyboard.press(tab);
       const link = page.getByRole('link', { name: 'Home' });
       await expect(link).toBeFocused();
       const outline = await link.evaluate((el) => getComputedStyle(el).outlineStyle);

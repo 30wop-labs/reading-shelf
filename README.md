@@ -19,6 +19,8 @@ Playwright + axe (WCAG 2.2 AA, serious/critical must be zero), plus CSP, no-exte
     npx playwright install chromium   # first time only
     npm test                          # starts its own server on PORT (default 8090)
 
+WebKit (optional, not in CI): run the same tests with a config that sets `projects: [{ name: 'webkit', use: { browserName: 'webkit' } }]`; on macOS the keyboard test presses Alt+Tab because Safari does not Tab to links by default.
+
 If the browser download is unavailable, use installed Chrome: `PW_CHANNEL=chrome npm test`.
 
 Test instructions live here; update this section whenever `tests/` changes. Tests use role/name locators.
