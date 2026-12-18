@@ -23,6 +23,8 @@ WebKit (optional, not in CI): run the same tests with a config that sets `projec
 
 If the browser download is unavailable, use installed Chrome: `PW_CHANNEL=chrome npm test`.
 
+`tests/check-origin.spec.js` covers `scripts/check-origin.js` (the origin guard used by the runbooks): it starts a controlled receiving origin and asserts it gets zero requests when navigation or subresource redirects are blocked. It runs as part of `npm test`.
+
 Test instructions live here; update this section whenever `tests/` changes. Tests use role/name locators.
 
 ## Deploy
