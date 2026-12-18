@@ -13,18 +13,23 @@ After a staging rehearsal, after a production deploy that the board approved, an
 ## Steps
 1. Home page: `curl -sS -o /dev/null -w '%{http_code}\n' $BASE/index.html`
 2. About page: `curl -sS -o /dev/null -w '%{http_code}\n' $BASE/about.html`
-3. Stylesheet and script: `curl -sS -o /dev/null -w '%{http_code}\n' $BASE/css/styles.css` and the same for `$BASE/js/main.js`.
+3. Stylesheet and script:
+   `curl -sS -o /dev/null -w '%{http_code}\n' $BASE/css/styles.css`
+   `curl -sS -o /dev/null -w '%{http_code}\n' $BASE/js/main.js`
 4. Missing page shows the 404 page: `curl -sS $BASE/does-not-exist.html | grep -o '<title>[^<]*</title>'` (on GitHub Pages the status is 404; the local server also returns 404).
 5. In a browser, open `$BASE/index.html`, press Tab: the "Skip to main content" link appears with a visible focus outline; Tab again reaches Home, then About. Activate About with Enter and confirm the About page loads.
-6. Browser developer tools, Network tab: reload and confirm every request is to the same origin.
+6. Confirm origin confinement. Redirects are never followed by the curl checks above (no `-L`); a `3xx` code or a non-empty `%{redirect_url}` is a failure. Then run the browser check, which resolves every request origin (including protocol-relative URLs, single-quoted attributes, CSS imports/`url()`, and script-created requests), aborts any off-origin request before it is sent, and aborts off-origin redirect targets before they are followed:
+   `node scripts/check-origin.js $BASE`
+   A grep of the HTML is not sufficient evidence of confinement; use this check.
+7. Browser developer tools, Console: confirm there are no CSP errors.
 
 ## Expected results
-- Steps 1-3 print `200`.
+- Steps 1-3 print `200` (four lines).
 - Step 4 prints `<title>Page not found - Reading Shelf</title>`.
-- Step 5 behaves as described; step 6 shows no cross-origin requests and no CSP errors in the console.
+- Step 5 behaves as described; step 6 prints `origin confinement: PASS` (exit code 0, no `OFF-ORIGIN` lines); step 7 shows no CSP errors.
 
 ## What to report
 Base URL, commit SHA or deploy run, each step's result, and screenshots for any failure.
 
 ## Stop and hand back to the Product Owner
-Stop if any step fails, any external request or console CSP error appears, or the page content looks wrong. Do not attempt fixes or rollback without instruction.
+Stop if any step fails, `check-origin.js` exits non-zero, any off-origin request or cross-origin redirect appears, or console CSP error appears, or the page content looks wrong. Do not attempt fixes or rollback without instruction.
