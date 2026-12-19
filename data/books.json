@@ -1,1 +1,14 @@
-[]
+[
+  { "id": "the-left-hand-of-darkness", "title": "The Left Hand of Darkness", "author": "Ursula K. Le Guin", "year": 1969, "genres": ["Science fiction", "Fiction"], "status": "read", "note": "An envoy on a winter world learns what trust across difference costs. Slow, humane and rich." },
+  { "id": "braiding-sweetgrass", "title": "Braiding Sweetgrass", "author": "Robin Wall Kimmerer", "year": 2013, "genres": ["Nature", "Essays"], "status": "read", "note": "Botany and Indigenous wisdom woven into essays about reciprocity with the living world." },
+  { "id": "the-remains-of-the-day", "title": "The Remains of the Day", "author": "Kazuo Ishiguro", "year": 1989, "genres": ["Fiction", "Historical"], "status": "read", "note": "A butler looks back on a life of quiet duty and the things he never said." },
+  { "id": "a-short-history-of-nearly-everything", "title": "A Short History of Nearly Everything", "author": "Bill Bryson", "year": 2003, "genres": ["Science", "History"], "status": "read", "note": "Funny, curious tour of how we know what we know about the universe and the Earth." },
+  { "id": "piranesi", "title": "Piranesi", "author": "Susanna Clarke", "year": 2020, "genres": ["Fantasy", "Fiction", "Mystery"], "status": "read", "note": "A man lives in an endless house of statues and tides. A puzzle that rewards patience." },
+  { "id": "the-overstory", "title": "The Overstory", "author": "Richard Powers", "year": 2018, "genres": ["Fiction", "Nature"], "status": "reading", "note": "Nine lives intersect with trees. Halfway through and the roots are only starting to show." },
+  { "id": "the-dispossessed", "title": "The Dispossessed", "author": "Ursula K. Le Guin", "year": 1974, "genres": ["Science fiction", "Fiction"], "status": "reading", "note": "A physicist moves between an anarchist moon and its wealthy parent world." },
+  { "id": "sapiens", "title": "Sapiens", "author": "Yuval Noah Harari", "year": 2011, "genres": ["History", "Science"], "status": "reading", "note": "A sweeping history of humankind. Provocative, and I am arguing with it as I go." },
+  { "id": "klara-and-the-sun", "title": "Klara and the Sun", "author": "Kazuo Ishiguro", "year": 2021, "genres": ["Science fiction", "Fiction"], "status": "want", "note": "An artificial friend observes a family from a shop window. Recommended by a friend." },
+  { "id": "the-signal-and-the-noise", "title": "The Signal and the Noise", "author": "Nate Silver", "year": 2012, "genres": ["Science", "Nonfiction"], "status": "want", "note": "Why most predictions fail and a few succeed. Pairs well with my statistics reading." },
+  { "id": "gilead", "title": "Gilead", "author": "Marilynne Robinson", "year": 2004, "genres": ["Fiction", "Historical"], "status": "want", "note": "A dying pastor writes a long letter to his young son. Often called a quiet masterpiece." },
+  { "id": "the-name-of-the-wind", "title": "The Name of the Wind", "author": "Patrick Rothfuss", "year": 2007, "genres": ["Fantasy", "Fiction"], "status": "want", "note": "A legendary figure tells his own story. Long, so saving it for a holiday." }
+]
