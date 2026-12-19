@@ -25,6 +25,8 @@ If the browser download is unavailable, use installed Chrome: `PW_CHANNEL=chrome
 
 `tests/check-origin.spec.js` covers `scripts/check-origin.js` (the origin guard used by the runbooks): it starts a controlled receiving origin and asserts it gets zero requests when navigation or subresource redirects are blocked. It runs as part of `npm test`.
 
+`tests/shelf.spec.js` covers the home page list: all 12 books, ordering (reading, read, want; title within group), literal rendering of HTML-looking text (no execution), the load-failure message, and axe.
+
 `tests/books-data.spec.js` validates `data/books.json` (12 books, field rules, status and genre mix) and names the book id for any entry that breaks a rule. To add a book, edit `data/books.json`; the test tells you what to fix (if you add one, the total must stay within the story's rules).
 
 Test instructions live here; update this section whenever `tests/` changes. Tests use role/name locators.
